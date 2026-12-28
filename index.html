@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChromaRT - ray traced lighting for GTNH</title>
+<meta name="description" content="A mod that lights GT New Horizons (Minecraft 1.7.10) with ray tracing: sun, lamps and reflections. In beta.">
+<meta name="theme-color" content="#050607">
+<meta property="og:title" content="ChromaRT">
+<meta property="og:description" content="Ray traced lighting for GT New Horizons. In beta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://obs07-lab.github.io/chromart/">
+<meta property="og:image" content="https://obs07-lab.github.io/chromart/assets/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/font/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="name" href="#top">ChromaRT</a><span class="tag">Beta-Test</span>
+  <nav>
+    <a href="#compare">Compare</a>
+    <a href="#menu">Features</a>
+    <a href="#status">Status</a>
+    <a class="go" href="#beta">[ Join the beta ]</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="stage">
+      <canvas id="ring" aria-hidden="true"></canvas>
+      <div class="title" id="title">
+        <h1>ChromaRT</h1>
+        <p>Ray traced lighting for GT New Horizons</p>
+        <div class="buttons">
+          <a class="button" href="#beta">[ Join the beta ]</a>
+          <a class="button dim" href="#compare">[ See it on and off ]</a>
+        </div>
+      </div>
+      <div class="hint" id="hint" aria-hidden="true">scroll</div>
+      <p class="caption" id="caption">Taken in game, on a laptop RTX 3060</p>
+    </div>
+  </section>
+
+  <section class="say">
+    <p class="words">It keeps the vanilla look. But the sun, the lamps and the reflections are traced by your graphics card. It's a mod, not a shader pack.</p>
+  </section>
+
+  <section class="compare" id="compare">
+    <h2>Same place, one key</h2>
+    <p class="under">Drag the line, or press <kbd>F8</kbd>. It's the same key in game.</p>
+    <div class="slider" id="slider">
+      <img class="on" src="assets/img/lake-on.webp" width="1920" height="1080" alt="With ChromaRT" loading="lazy">
+      <img class="off" src="assets/img/lake-off.webp" width="1920" height="1080" alt="The same place without ChromaRT" loading="lazy">
+      <span class="side left">Off</span><span class="side right">On</span>
+      <div class="line" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare ChromaRT off and on">
+    </div>
+    <div class="places" id="places">
+      <button aria-pressed="true" data-place="lake">Lake</button>
+      <button aria-pressed="false" data-place="reactor">Reactor</button>
+      <button aria-pressed="false" data-place="storage">Storage</button>
+      <button aria-pressed="false" data-place="night">Night</button>
+      <button aria-pressed="false" data-place="hub">Hub</button>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="stage">
+      <div id="shot" role="img" aria-label="Screenshots of ChromaRT"></div>
+      <div class="panel">
+        <div class="head"><canvas id="mini" aria-hidden="true"></canvas><b>ChromaRT</b><span class="tag">Beta-Test</span></div>
+        <div class="rows" id="rows">
+          <button class="switch" id="switch" aria-pressed="true">Ray tracing<span>&lt; <i>On</i> &gt;</span></button>
+          <div class="row"><button aria-expanded="true">Light</button>
+            <div class="in"><div>
+              <p>Sun shadows, sky light and light that bounces</p>
+              <p>Lamps and neons light in their own colour, modded ones included</p>
+              <p>Microblocks and LittleTiles give light too</p></div></div></div>
+          <div class="row"><button aria-expanded="false">Reflections</button>
+            <div class="in"><div>
+              <p>On smooth blocks, glass and water</p>
+              <p>With the mobs and yourself in them</p></div></div></div>
+          <div class="row"><button aria-expanded="false">Water and lava</button>
+            <div class="in"><div>
+              <p>Clear water with waves, lava that flows</p></div></div></div>
+          <div class="row"><button aria-expanded="false">Sky and weather</button>
+            <div class="in"><div>
+              <p>The sun, the moon and the square clouds of the game, with proper light on them</p>
+              <p>Rain, snow that settles, lightning that lights up the place, blood moons</p>
+              <p>Distant Horizons terrain in the same light</p></div></div></div>
+          <div class="row"><button aria-expanded="false">Performance</button>
+            <div class="in"><div>
+              <p>FSR 3.1, from Quality to Performance</p>
+              <p>Every setting changes the picture right away, in game</p></div></div></div>
+        </div>
+        <p class="foot">Try the first line, or F8. In game, F10 opens the real menu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="status" id="status">
+    <h2>Where it runs</h2>
+    <p class="under">It's a beta. This is what was tried so far, the rest is up to you.</p>
+    <table>
+      <tr><td class="ok">works</td><th scope="row">Linux, NVIDIA</th><td>What I develop on, a laptop RTX 3060</td></tr>
+      <tr><td class="ok">runs</td><th scope="row">Windows, AMD</th><td>Needs more testing</td></tr>
+      <tr><td class="wait">to test</td><th scope="row">Windows, NVIDIA</th><td>Angelica RT works there</td></tr>
+      <tr><td class="wait">to test</td><th scope="row">Linux, AMD</th><td>Angelica RT works there</td></tr>
+      <tr><td class="wait">to test</td><th scope="row">Intel Arc</th><td>Nobody tried one yet</td></tr>
+      <tr><td class="no">no</td><th scope="row">macOS</th><td></td></tr>
+    </table>
+    <div class="needs">
+      <h3>You need</h3>
+      <ul>
+        <li>GT New Horizons 2.9</li>
+        <li><a href="https://github.com/Summxx/Angelica-RT">Angelica RT</a>, my fork of Angelica with ray tracing. It comes with the beta</li>
+        <li>A graphics card with ray tracing: NVIDIA RTX, AMD RX 6000 or newer, Intel Arc</li>
+        <li>For reflections and glowing textures, a LabPBR resource pack like <a href="https://github.com/KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs">KuramA's</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="beta" id="beta">
+    <canvas id="last" aria-hidden="true"></canvas>
+    <h2>Join the beta</h2>
+    <ol>
+      <li>Come on the Discord</li>
+      <li>In <b>#rt-start</b>, click <b>ChromaRT beta</b> and tell me what graphics card and system you have</li>
+      <li>Once you're in, you get the download and the install guide</li>
+    </ol>
+    <a class="button big" href="https://discord.gg/ZgXeQqePy3">[ Open Discord ]</a>
+    <p class="under">This beta doesn't have all the features of the mod yet, and there will be bugs.</p>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/img/logo.webp" width="64" height="64" alt="">
+  <p>ChromaRT by OBS07. All rights reserved.<br>
+  Made possible by <a href="https://github.com/GTNewHorizons/Angelica">Angelica</a>. Not an official GT New Horizons or Minecraft project.</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
