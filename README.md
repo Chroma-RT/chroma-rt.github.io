@@ -1,6 +1,6 @@
 # ChromaRT site
 
-The page of [ChromaRT](https://obs07-lab.github.io/chromart/), ray traced lighting for GT New Horizons.
+The page of [ChromaRT](https://chroma-rt.github.io/), ray traced lighting for GT New Horizons.
 
 Plain HTML, CSS and JavaScript, nothing to build. To see it on your PC:
 
