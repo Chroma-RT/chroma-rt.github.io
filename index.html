@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChromaRT - ray traced lighting for GTNH</title>
-<meta name="description" content="A mod that lights GT New Horizons (Minecraft 1.7.10) with ray tracing: sun, lamps and reflections. In beta.">
+<title>ChromaRT - ray tracing for GTNH</title>
+<meta name="description" content="Real-time ray tracing mod for GT: New Horizons.">
 <meta name="theme-color" content="#050607">
 <meta property="og:title" content="ChromaRT">
-<meta property="og:description" content="Ray traced lighting for GT New Horizons. In beta.">
+<meta property="og:description" content="Real-time ray tracing mod for GT: New Horizons.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chroma-rt.github.io/">
 <meta property="og:image" content="https://chroma-rt.github.io/assets/img/card.jpg">
@@ -15,135 +15,240 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/font/Pixelify.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/font/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.item:first-child { z-index: 1 } .bar::before { opacity: 1 } .hero { background: linear-gradient(#07090b99, #07090be6), url(assets/img/reactor-on.webp) center / cover } #ring, .switch, .reel-tools { display: none }</style></noscript>
 </head>
 <body>
 
-<header class="bar">
-  <a class="name" href="#top">ChromaRT</a><span class="tag">Beta-Test</span>
-  <nav>
-    <a href="#compare">Compare</a>
-    <a href="#menu">Features</a>
-    <a href="#status">Status</a>
-    <a class="go" href="#beta">[ Join the beta ]</a>
-  </nav>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="name" href="#top"><img src="assets/img/favicon.png" width="28" height="28" alt="">ChromaRT</a>
+    <nav id="links" aria-label="Main">
+      <a href="#gallery">Gallery</a>
+      <a href="#features">Features</a>
+      <a href="#next">What's Next</a>
+      <a href="#install">Install</a>
+      <a href="#runs">Graphics cards</a>
+      <a href="#references">References</a>
+      <a href="#discord">Discord</a>
+      <a href="changelog.html">Changelog</a>
+    </nav>
+    <button class="switch" type="button" aria-pressed="true" aria-label="Ray tracing"><kbd>F8</kbd><span>Ray tracing</span><b>On</b></button>
+    <a class="button solid" href="#install">Soon</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
 </header>
+
+<canvas id="world" aria-hidden="true"></canvas>
 
 <main id="top">
   <section class="hero" id="hero">
-    <div class="stage">
-      <canvas id="ring" aria-hidden="true"></canvas>
-      <div class="title" id="title">
-        <h1>ChromaRT</h1>
-        <p>Ray traced lighting for GT New Horizons</p>
-        <div class="buttons">
-          <a class="button" href="#beta">[ Join the beta ]</a>
-          <a class="button dim" href="#compare">[ See it on and off ]</a>
-        </div>
+    <canvas id="ring" aria-hidden="true"></canvas>
+    <div class="wrap" id="title">
+      <h1>ChromaRT</h1>
+      <p class="lead">Shaders fake the light, ChromaRT traces it.<br>Real-time ray tracing for GT: New Horizons. </p>
+      <div class="buttons">
+        <a class="button solid big" href="#install">Coming soon</a>
+        <a class="button big" href="#gallery">Screenshots</a>
       </div>
-      <div class="hint" id="hint" aria-hidden="true">scroll</div>
-      <p class="caption" id="caption">Taken in game, on a laptop RTX 3060</p>
+      <dl class="facts">
+        <div><dt>Modpack</dt><dd>GTNH 2.9+</dd></div>
+        <div><dt>Graphics card</dt><dd>RTX, RX 6000+, Arc</dd></div>
+        <div><dt>Laptop RTX 3060</dt><dd>~55 fps, 1080p High</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="say">
-    <p class="words">It keeps the vanilla look. But the sun, the lamps and the reflections are traced by your graphics card. It's a mod, not a shader pack.</p>
-  </section>
-
-  <section class="compare" id="compare">
-    <h2>Same place, one key</h2>
-    <p class="under">Drag the line, or press <kbd>F8</kbd>. It's the same key in game.</p>
-    <div class="slider" id="slider">
-      <img class="on" src="assets/img/lake-on.webp" width="1920" height="1080" alt="With ChromaRT" loading="lazy">
-      <img class="off" src="assets/img/lake-off.webp" width="1920" height="1080" alt="The same place without ChromaRT" loading="lazy">
-      <span class="side left">Off</span><span class="side right">On</span>
-      <div class="line" aria-hidden="true"></div>
-      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Compare ChromaRT off and on">
+  <section class="look" id="gallery">
+    <div class="reel" id="reel" role="group" aria-label="Gallery" tabindex="0">
+      <figure class="item" data-name="Reactor" data-text=" "><img src="assets/img/reactor-on.webp" data-pair width="1920" height="1080" alt="Reactor"></figure>
+      <figure class="item" data-name="Storage" data-text=" "><img src="assets/img/hall-on.webp" data-pair width="1920" height="1080" alt="Storage"></figure>
+      <figure class="item" data-name="Stained glass" data-text=" "><img src="assets/img/glass-on.webp" data-pair width="1920" height="1080" alt="Stained glass" loading="lazy"></figure>
+      <figure class="item" data-name="Living room" data-text=" "><img src="assets/img/room-on.webp" data-pair width="1920" height="1080" alt="Living room" loading="lazy"></figure>
+      <figure class="item" data-name="Antimatter Forge" data-text=" "><img src="assets/img/antimatter-on.webp" data-pair width="1920" height="1080" alt="Antimatter Forge" loading="lazy"></figure>
+      <figure class="item" data-name="Sunset" data-text=" "><img src="assets/img/sunset-on.webp" data-pair width="1920" height="1080" alt="Sunset" loading="lazy"></figure>
+      <figure class="item" data-name="Night" data-text=" "><img src="assets/img/dark-on.webp" data-pair width="1920" height="1080" alt="Night" loading="lazy"></figure>
+      <figure class="item" data-name="Blood moon" data-text=" "><img src="assets/img/blood-on.webp" data-pair width="1920" height="1080" alt="Blood moon"></figure>
     </div>
-    <div class="places" id="places">
-      <button aria-pressed="true" data-place="lake">Lake</button>
-      <button aria-pressed="false" data-place="reactor">Reactor</button>
-      <button aria-pressed="false" data-place="storage">Storage</button>
-      <button aria-pressed="false" data-place="night">Night</button>
-      <button aria-pressed="false" data-place="hub">Hub</button>
-    </div>
-  </section>
-
-  <section class="menu" id="menu">
-    <div class="stage">
-      <div id="shot" role="img" aria-label="Screenshots of ChromaRT"></div>
-      <div class="panel">
-        <div class="head"><canvas id="mini" aria-hidden="true"></canvas><b>ChromaRT</b><span class="tag">Beta-Test</span></div>
-        <div class="rows" id="rows">
-          <button class="switch" id="switch" aria-pressed="true">Ray tracing<span>&lt; <i>On</i> &gt;</span></button>
-          <div class="row"><button aria-expanded="true">Light</button>
-            <div class="in"><div>
-              <p>Sun shadows, sky light and light that bounces</p>
-              <p>Lamps and neons light in their own colour, modded ones included</p>
-              <p>Microblocks and LittleTiles give light too</p></div></div></div>
-          <div class="row"><button aria-expanded="false">Reflections</button>
-            <div class="in"><div>
-              <p>On smooth blocks, glass and water</p>
-              <p>With the mobs and yourself in them</p></div></div></div>
-          <div class="row"><button aria-expanded="false">Water and lava</button>
-            <div class="in"><div>
-              <p>Clear water with waves, lava that flows</p></div></div></div>
-          <div class="row"><button aria-expanded="false">Sky and weather</button>
-            <div class="in"><div>
-              <p>The sun, the moon and the square clouds of the game, with proper light on them</p>
-              <p>Rain, snow that settles, lightning that lights up the place, blood moons</p>
-              <p>Distant Horizons terrain in the same light</p></div></div></div>
-          <div class="row"><button aria-expanded="false">Performance</button>
-            <div class="in"><div>
-              <p>FSR 3.1, from Quality to Performance</p>
-              <p>Every setting changes the picture right away, in game</p></div></div></div>
-        </div>
-        <p class="foot">Try the first line, or F8. In game, F10 opens the real menu.</p>
+    <div class="reel-foot">
+      <p id="said" aria-live="polite"><b>Reactor</b> <span> </span></p>
+      <div class="reel-tools">
+        <button class="switch" type="button" aria-pressed="true" aria-label="Ray tracing"><kbd>F8</kbd><span>Ray tracing</span><b>On</b></button>
+        <span class="count" id="count">1 / 8</span>
+        <button class="arrow" id="prev" type="button" aria-label="Previous picture"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#left"/></svg></button>
+        <button class="arrow" id="next-picture" type="button" aria-label="Next picture"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"/></svg></button>
       </div>
     </div>
   </section>
 
-  <section class="status" id="status">
-    <h2>Where it runs</h2>
-    <p class="under">It's a beta. This is what was tried so far, the rest is up to you.</p>
-    <table>
-      <tr><td class="ok">works</td><th scope="row">Linux, NVIDIA</th><td>What I develop on, a laptop RTX 3060</td></tr>
-      <tr><td class="ok">runs</td><th scope="row">Windows, AMD</th><td>Needs more testing</td></tr>
-      <tr><td class="wait">to test</td><th scope="row">Windows, NVIDIA</th><td>Angelica RT works there</td></tr>
-      <tr><td class="wait">to test</td><th scope="row">Linux, AMD</th><td>Angelica RT works there</td></tr>
-      <tr><td class="wait">to test</td><th scope="row">Intel Arc</th><td>Nobody tried one yet</td></tr>
-      <tr><td class="no">no</td><th scope="row">macOS</th><td></td></tr>
-    </table>
-    <div class="needs">
-      <h3>You need</h3>
-      <ul>
-        <li>GT New Horizons 2.9</li>
-        <li><a href="https://github.com/Summxx/Angelica-RT">Angelica RT</a>, my fork of Angelica with ray tracing. It comes with the beta</li>
-        <li>A graphics card with ray tracing: NVIDIA RTX, AMD RX 6000 or newer, Intel Arc</li>
-        <li>For reflections and glowing textures, a LabPBR resource pack like <a href="https://github.com/KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs">KuramA's</a></li>
+  <section id="features">
+    <header class="band" data-band="sky">
+      <div class="wrap"><h2>Features</h2><p class="lead">F8 toggles ray tracing, in game and on this page.</p></div>
+    </header>
+    <div class="wrap mosaic">
+      <article class="card s12 photo" style="--c:#ffcf7a"><img class="pic" src="assets/img/lamps-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Light</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lamp"/></svg>Lamps and neons</h3><p>All lamps give coloured light, modded ones too. Most neons need a LabPBR pack to glow.</p></div></article>
+      <article class="card s6 photo" style="--c:#ffcf7a"><img class="pic" src="assets/img/bounce-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Light</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bounce"/></svg>Bounced light</h3><p>Light bounces off blocks and picks up their colour.</p></div></article>
+      <article class="card s6 photo" style="--c:#ffcf7a"><img class="pic" src="assets/img/glass-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Light</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#glass"/></svg>Stained glass</h3><p>Tints the sunlight that goes through.</p></div></article>
+      <article class="card s6 photo" style="--c:#ffcf7a"><img class="pic" src="assets/img/sun-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Light</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg>Sunlight</h3><p>Ray traced shadows and light, underwater too.</p></div></article>
+      <article class="card s6 photo" style="--c:#7cc4ff"><img class="pic" src="assets/img/mirror-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Blocks and water</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mirror"/></svg>Reflections</h3><p>You also see mobs and yourself in water, glass and polished blocks. <br>Blocks need a LabPBR pack for that.</p></div></article>
+      <article class="card s6 photo" style="--c:#ff9d6b"><img class="pic" src="assets/img/tiles-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Your mods</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tiles"/></svg>LittleTiles</h3><p>LittleTiles and microblocks cut from lamps give light too, slanted neons included.</p></div></article>
+      <article class="card s6 photo" style="--c:#ff9d6b"><img class="pic" src="assets/img/torch-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Your mods</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#torch"/></svg>Backhand</h3><p>Handheld light, from the off hand too.</p></div></article>
+      <article class="card s12 photo" style="--c:#ff9d6b"><img class="pic" src="assets/img/machine-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Your mods</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#machine"/></svg>GregTech multiblocks</h3><p>Animated multiblocks are supported. Here the Nano Forge and the Exo-Foundry at night.</p></div></article>
+      <article class="card xl photo" style="--c:#7cc4ff"><img class="pic" src="assets/img/water-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Blocks and water</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#drop"/></svg>Clear water</h3><p>Caustics in shallow water, darker blue with depth.</p></div></article>
+      <article class="card s4" data-art="4" data-ink="pixels" style="--c:#7cc4ff"><div class="text"><p class="fam">Blocks and water</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg>PBR packs</h3><p>Reads LabPBR normal and specular maps, 256 MB of VRAM max for each type.</p></div></article>
+      <article class="card s4" data-art="12" data-ink="pixels" style="--c:#7cc4ff"><div class="text"><p class="fam">Blocks and water</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lava"/></svg>Lava</h3><p>There is a dark crust on top and the lava moves under it.</p></div></article>
+      <article class="card s6 photo" style="--c:#b9a5ff"><img class="pic" src="assets/img/moon-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Sky</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#night"/></svg>Nights</h3><p>Light from the moon and the northern lights. <br>You can make nights brighter or darker in Settings.</p></div></article>
+      <article class="card s6 photo" style="--c:#9fc3ee"><img class="pic" src="assets/img/rain-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Weather</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rain"/></svg>Rain</h3><p>Blocks get wet and puddles form in about a minute. They dry in five.</p></div></article>
+      <article class="card xl photo" style="--c:#b9a5ff"><img class="pic" src="assets/img/clouds-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Sky</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg>Clouds</h3><p>Volumetric, with shadows on the ground.</p></div></article>
+      <article class="card s4" data-art="10" data-ink="dots" style="--c:#9fc3ee"><div class="text"><p class="fam">Weather</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rainbow"/></svg>Rainbow</h3><p>After rain, when the sun is low.</p></div></article>
+      <article class="card s4" data-art="11" data-ink="dots" style="--c:#b9a5ff"><div class="text"><p class="fam">Sky</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#leaf"/></svg>Nature</h3><p>Falling leaves, pollen, morning mist, waving grass. Fireflies too if you turn them on.</p></div></article>
+      <article class="card s4" data-art="6" data-ink="dots" style="--c:#b9a5ff"><div class="text"><p class="fam">Sky</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#aurora"/></svg>Northern lights</h3><p>Only in cold biomes, stronger on some nights.</p></div></article>
+      <article class="card s4" data-art="8" data-ink="dots" style="--c:#9fc3ee"><div class="text"><p class="fam">Weather</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#snow"/></svg>Snow</h3><p>The ground is white after about two minutes.</p></div></article>
+      <article class="card s4" data-art="9" data-ink="dots" style="--c:#9fc3ee"><div class="text"><p class="fam">Weather</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bolt"/></svg>Lightning</h3><p>Bolts light the whole area. Soft mode if you don't want flashes.</p></div></article>
+      <article class="card s6 photo" style="--c:#ff9d6b"><img class="pic" src="assets/img/red-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Your mods</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg>Random Things</h3><p>Blood moons turn the sky and the moonlight red.</p></div></article>
+      <article class="card s6 photo" style="--c:#ff9d6b"><img class="pic" src="assets/img/land-on.webp" data-pair width="1920" height="1080" alt="" loading="lazy"><div class="text"><p class="fam">Your mods</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#land"/></svg>Distant Horizons</h3><p>LODs get the same sunlight, sky and haze as loaded chunks, and mountains cast shadows.</p></div></article>
+      <article class="card s3" data-art="14" data-ink="pixels" style="--c:#8fe3d6"><div class="text"><p class="fam">Your game</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gear"/></svg>Settings</h3><p>Press F10, you see the changes right away.</p></div></article>
+      <article class="card s3" data-art="15" data-ink="pixels" style="--c:#8fe3d6"><div class="text"><p class="fam">Your game</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grow"/></svg>FSR 3.1</h3><p>Upscaling. The setting that gives the most fps.</p></div></article>
+      <article class="card s3" data-art="16" data-ink="pixels" style="--c:#8fe3d6"><div class="text"><p class="fam">Your game</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chip"/></svg>Quality</h3><p>Three presets.</p></div></article>
+      <article class="card s3" data-art="17" data-ink="pixels" style="--c:#8fe3d6"><div class="text"><p class="fam">Your game<span>off by default</span></p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg>Camera</h3><p>Depth of field and lens dust for screenshots, plus camera sway. <br>Ultra turns them on.</p></div></article>
+    </div>
+  </section>
+
+  <section class="planned" id="next">
+    <header class="band" data-band="space">
+      <div class="wrap"><h2>What's Next</h2><p class="lead">Coming in future updates.</p></div>
+    </header>
+    <div class="wrap">
+      <div class="mosaic tall">
+      <article class="card" data-art="18" data-ink="dots" style="--c:#8fb8ff"><div class="text"><p class="fam">Planned</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#planet"/></svg>Custom skies</h3><p>A new sky for every dimension and planet. <br>Personal Dimensions use the one you chose.</p></div></article>
+      <article class="card" data-art="19" data-ink="pixels" style="--c:#ffb877"><div class="text"><p class="fam">Planned</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#machine"/></svg>Multiblocks</h3><p>Custom rendering for the GregTech multiblocks.</p></div></article>
+      <article class="card" data-art="21" data-ink="dots" style="--c:#7fc8ff"><div class="text"><p class="fam">Planned</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#stargate"/></svg>Stargate</h3><p>New animation for the gate and its portal.</p></div></article>
+      <article class="card" data-art="28" data-ink="pixels" style="--c:#c9a6ff"><div class="text"><p class="fam">Planned</p><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#barrel"/></svg>Oil and liquids</h3><p>Glossy black oil first, other liquids later.</p></div></article>
+      </div>
+      <div class="updates">
+      <article class="card" style="--c:#8fe3d6"><div class="text"><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#camera"/></svg>Photo update</h3><p>Tone curves, colour grading and a better photo mode.</p></div></article>
+      <article class="card" style="--c:#b9a5ff"><div class="text"><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg>Atmosphere update</h3><p>Even more realism, with better skies and ambience.</p></div></article>
+      <article class="card" style="--c:#7cc4ff"><div class="text"><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#drop"/></svg>Nature update</h3><p>Mobs and players move the water and the snow.</p></div></article>
+      <article class="card" style="--c:#ff9d6b"><div class="text"><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#portal"/></svg>Dimensions update</h3><p>Proper rendering for the Nether and the End.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block paper soon" id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="lead">Coming soon, for GT: New Horizons 2.9+</p>
+      <div class="buttons"><a class="button solid big" href="https://discord.gg/26DAndcCx8">Join the Discord</a></div>
+    </div>
+  </section>
+  <section class="hardware" id="runs">
+    <header class="band" data-band="lava">
+      <div class="wrap"><h2>Graphics cards</h2><p class="lead">You need hardware ray tracing: NVIDIA RTX, AMD RX 6000 or newer, Intel Arc.</p></div>
+    </header>
+    <div class="wrap">
+      <div class="cards">
+        <article class="card main">
+          <div>
+            <p class="fam">works</p><h3>RTX 3060, laptop</h3><p>The laptop I develop on, with Linux.</p>
+            <dl class="numbers">
+              <div><dd>54 <small>fps</small></dd><dt>in my base</dt></div>
+              <div><dd>67 <small>fps</small></dd><dt>outside</dt></div>
+            </dl>
+            <p>1080p, Vanilla look on High, FSR Quality.</p>
+          </div>
+          <table class="levels">
+            <caption>Fps in my base, line at 60.</caption>
+            <tr><th scope="row">Min</th><td><i style="--v:132"></i></td><td>132</td></tr>
+            <tr><th scope="row">Low</th><td><i style="--v:84"></i></td><td>84</td></tr>
+            <tr><th scope="row">Medium</th><td><i style="--v:64"></i></td><td>64</td></tr>
+            <tr class="usual"><th scope="row">High</th><td><i style="--v:54"></i></td><td>54</td></tr>
+            <tr><th scope="row">Ultra</th><td><i style="--v:29"></i></td><td>29</td></tr>
+          </table>
+        </article>
+        <ul class="card others">
+          <li class="ok"><div><h3>AMD on Linux</h3><p>Runs on an RX 9070 XT, needs more testing.</p></div><p class="fam">runs</p></li>
+          <li class="ok"><div><h3>AMD on Windows</h3><p>Runs on RX 7700 XT, RX 9070 XT, needs more testing.</p></div><p class="fam">runs</p></li>
+          <li class="ok"><div><h3>NVIDIA on Windows</h3><p>Runs on RTX 30, 40 and 50 series.</p></div><p class="fam">runs</p></li>
+          <li class="wait"><div><h3>Intel Arc</h3><p>Not tested.</p></div><p class="fam">untested</p></li>
+          <li class="no"><div><h3>macOS</h3><p>Not supported.</p></div><p class="fam">no</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="packs" id="packs">
+    <div class="wrap">
+    <h2>LabPBR maps</h2>
+    <p class="lead">For pack makers. Same LabPBR maps as shader packs, and it needs both _n and _s. Blocks with a light level glow without them, everything else needs an emission map. For a 32x GTNH pack that is 1.4&nbsp;GB per map type, capped at 256&nbsp;MB of VRAM.</p>
+    <div class="maps">
+      <article class="card" data-art="22" data-ink="pixels" style="--c:#8fb8ff"><div class="text"><p class="fam">_n</p><h3>Red, green</h3><p>Normal map, players can set how strong it is.</p></div></article>
+      <article class="card" data-art="23" data-ink="pixels" style="--c:#ff9d8f"><div class="text"><p class="fam">_s</p><h3>Red</h3><p>Smoothness, higher means sharper reflections.</p></div></article>
+      <article class="card" data-art="24" data-ink="pixels" style="--c:#9be38f"><div class="text"><p class="fam">_s</p><h3>Green</h3><p>Reflectance (F0), 230+ is metal.</p></div></article>
+      <article class="card" data-art="25" data-ink="pixels" style="--c:#7cc4ff"><div class="text"><p class="fam">_s</p><h3>Blue, 1 to 64</h3><p>Porosity, darkens the block in the rain.</p></div></article>
+      <article class="card" data-art="26" data-ink="pixels" style="--c:#ffcf7a"><div class="text"><p class="fam">_s</p><h3>Alpha</h3><p>Emission, also lights nearby blocks.</p></div></article>
+    </div>
+    <p class="later"><b>not yet</b>Height (parallax) and ambient occlusion.</p>
+    </div>
+  </section>
+
+  <section class="papers" id="references">
+    <div class="wrap">
+      <h2>References</h2>
+      <p class="lead">The realism is based on published studies and research.<br>I follow their maths, not their code.</p>
+      <ul class="card">
+        <li style="--c:#b9a5ff"><b>1941</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg>Clouds</h3><p>Which way clouds send the light.</p><p class="cite"><a href="https://doi.org/10.1086/144246">Diffuse radiation in the Galaxy</a><span>Henyey, Greenstein · Astrophysical Journal</span></p></li>
+        <li style="--c:#9fc3ee"><b>1999</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rain"/></svg>Rain</h3><p>The rings of the drops on water.</p><p class="cite"><a href="https://doi.org/10.1109/48.775294">Ring-waves generated by water drops impacting on water surfaces at rest</a><span>Craeye et al. · IEEE Journal of Oceanic Engineering</span></p></li>
+        <li style="--c:#ffcf7a"><b>2017</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bounce"/></svg>Light</h3><p>The base of my denoiser.</p><p class="cite"><a href="https://doi.org/10.1145/3105762.3105770">Spatiotemporal Variance-Guided Filtering</a><span>Schied et al. · HPG</span></p></li>
+        <li style="--c:#9fc3ee"><b>2018</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#snow"/></svg>Snow</h3><p>How white snow is.</p><p class="cite"><a href="https://doi.org/10.5194/tc-12-2371-2018">On the reflectance spectroscopy of snow</a><span>Kokhanovsky et al. · The Cryosphere</span></p></li>
+        <li style="--c:#9fc3ee"><b>2020</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bolt"/></svg>Lightning</h3><p>The glow of a bolt inside a cloud.</p><p class="cite"><a href="https://doi.org/10.5194/gmd-13-5549-2020">Modeling lightning observations from space-based platforms</a><span>Luque et al. · Geoscientific Model Development</span></p></li>
+        <li style="--c:#7cc4ff"><b>2021</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#drop"/></svg>Caustics</h3><p>How much the waves gather the sun.</p><p class="cite"><a href="https://doi.org/10.1007/978-1-4842-7185-8_30">Real-Time Ray Traced Caustics</a><span>Yang, Ouyang · Ray Tracing Gems II</span></p></li>
+        <li style="--c:#7cc4ff"><b>2023</b><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mirror"/></svg>Reflections</h3><p>Where a rough block sends its rays.</p><p class="cite"><a href="https://doi.org/10.1111/cgf.14867">Sampling Visible GGX Normals with Spherical Caps</a><span>Dupuy, Benyoub · CGF</span></p></li>
       </ul>
+      <div class="more"><a class="button" href="references.html">All 50 references</a><p>None of the authors reviewed or endorsed ChromaRT.</p></div>
     </div>
   </section>
 
-  <section class="beta" id="beta">
+  <section class="last" id="discord">
     <canvas id="last" aria-hidden="true"></canvas>
-    <h2>Join the beta</h2>
-    <ol>
-      <li>Come on the Discord</li>
-      <li>In <b>#rt-start</b>, click <b>ChromaRT beta</b> and tell me what graphics card and system you have</li>
-      <li>Once you're in, you get the download and the install guide</li>
-    </ol>
-    <a class="button big" href="https://discord.gg/26DAndcCx8">[ Open Discord ]</a>
-    <p class="under">This beta doesn't have all the features of the mod yet, and there will be bugs.</p>
+    <div class="wrap">
+      <h2>Bugs and<br>suggestions<br>on Discord. </h2>
+      <p class="lead">For bugs, add a screenshot, your graphics card and <span class="path">logs/fml-client-latest.log</span>.</p>
+      <a class="button solid big" href="https://discord.gg/26DAndcCx8">Join the Discord</a>
+      <div class="needs">
+        <h3>Troubleshooting</h3>
+        <ul>
+          <li>Low fps: set FSR 3.1 to Balanced or Performance, or lower the quality preset.</li>
+          <li>Broken rendering: turn FSR off and tell me your graphics card on Discord.</li>
+          <li>Not compatible with shader packs, set it to None.</li>
+          <li>Short freezes when many new chunks load, mostly when flying fast.</li>
+          <li>The Nether and the End still need work.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <img src="assets/img/logo.webp" width="64" height="64" alt="">
+<div class="wrap">
+  <img src="assets/img/logo.webp" width="48" height="48" alt="">
   <p>ChromaRT by OBS07. All rights reserved.<br>
-  Made possible by <a href="https://github.com/GTNewHorizons/Angelica">Angelica</a>. Not an official GT New Horizons or Minecraft project.</p>
+  Built on <a href="https://github.com/GTNewHorizons/Angelica">Angelica</a>, thanks to everyone who works on it. Not an official GT: New Horizons or Minecraft project.</p>
+</div>
 </footer>
+
+<dialog class="large" id="large" aria-label="Picture">
+  <img src="assets/img/reactor-on.webp" data-pair width="1920" height="1080" alt="">
+  <div class="reel-foot">
+    <p><b></b></p>
+    <div class="reel-tools">
+      <button class="switch" type="button" aria-pressed="true" aria-label="Ray tracing"><kbd>F8</kbd><span>Ray tracing</span><b>On</b></button>
+      <button class="button" type="button" autofocus>Close</button>
+    </div>
+  </div>
+</dialog>
 
 <script type="module" src="js/main.js"></script>
 </body>

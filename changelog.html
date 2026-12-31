@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog - ChromaRT</title>
+<meta name="description" content="ChromaRT changelog, all versions.">
+<meta name="theme-color" content="#050607">
+<meta property="og:title" content="ChromaRT changelog">
+<meta property="og:description" content="Real-time ray tracing mod for GT: New Horizons.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chroma-rt.github.io/changelog.html">
+<meta property="og:image" content="https://chroma-rt.github.io/assets/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/font/Pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="log">
+
+<header class="bar past" id="bar">
+  <div class="wrap">
+    <a class="name" href="./"><img src="assets/img/favicon.png" width="28" height="28" alt="">ChromaRT</a>
+    <nav id="links" aria-label="Main">
+      <a href="./#gallery">Gallery</a>
+      <a href="./#features">Features</a>
+      <a href="./#next">What's Next</a>
+      <a href="./#install">Install</a>
+      <a href="./#runs">Graphics cards</a>
+      <a href="./#references">References</a>
+      <a href="./#discord">Discord</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+    </nav>
+    <a class="button solid" href="./#install">Soon</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="log-top">
+    <canvas id="ring" aria-hidden="true"></canvas>
+    <div class="wrap" id="words">
+      <h1>Changelog</h1>
+      <p class="lead">Betas are for testers on Discord.</p>
+    </div>
+  </section>
+  <div class="wrap versions" id="versions" data-releases="https://api.github.com/repos/Chroma-RT/ChromaRT/releases?per_page=50">
+    <article class="version" id="betas" data-tag="0.1.0-beta1 0.1.0-beta2 0.1.0-beta3 0.1.0-beta4 0.1.0-beta5 0.1.0-beta6 0.1.0-beta7 0.1.0-beta8 0.1.0-beta9 0.1.0-beta10 0.1.0-beta11 0.1.0-beta12 0.1.0-beta13">
+      <header><h2>Beta 1-13</h2><p>December 2026</p></header>
+      <ul>
+        <li><b class="new">New</b><span>Neon brightness setting (F10, Light). Try 0.3 if neons, antiblocks or AE terminals are too bright.</span></li>
+        <li><b class="new">New</b><span>Auto exposure setting (F10, Image). Lower it if neons glow too much in a dark base.</span></li>
+        <li><b class="new">New</b><span>Beta number in the F10 menu. Keep it visible in bug report screenshots.</span></li>
+        <li><b class="new">New</b><span>Vanilla is the only look now. I removed Vanilla+, so no more balls of light on walls.</span></li>
+        <li><b class="new">New</b><span>New denoiser, written from scratch. Less noise in light and reflections, also when you move.</span></li>
+        <li><b class="new">New</b><span>Quality presets (F10), from Min to Ultra.</span></li>
+        <li><b class="new">New</b><span>Sun rays through leaves and windows. Neons slightly colour the air around them.</span></li>
+        <li><b class="new">New</b><span>First beta for testers, with the Vanilla+ look. Traced sun, lamps, neons and reflections.</span></li>
+        <li><b class="new">New</b><span>F8 toggles it, F10 opens the settings (both can be rebound).</span></li>
+        <li><b class="new">New</b><span>Startup window with the basics and how to report bugs.</span></li>
+        <li><b class="new">New</b><span>With regular Angelica, the mod stays off and tells you what to install.</span></li>
+        <li><b class="better">Better</b><span>Lightning never flashes more than three times a second.</span></li>
+        <li><b class="better">Better</b><span>Less light left behind when a lamp turns on or off.</span></li>
+        <li><b class="better">Better</b><span>Reflections are a bit sharper with FSR when you walk.</span></li>
+        <li><b class="better">Better</b><span>The scroll bar of the F10 menu can be dragged with the mouse.</span></li>
+        <li><b class="better">Better</b><span>F10 menu sorted into clearer sections.</span></li>
+        <li><b class="better">Better</b><span>Auto exposure adapts by itself in front of neons and outdoors.</span></li>
+        <li><b class="better">Better</b><span>Softer shadows.</span></li>
+        <li><b class="better">Better</b><span>Neons and bright skies no longer blow out. Nights are a bit brighter.</span></li>
+        <li><b class="better">Better</b><span>Off-screen reflections on water.</span></li>
+        <li><b class="better">Better</b><span>Neon reflections stay sharp and stable when you run, no more dotted lines.</span></li>
+        <li><b class="better">Better</b><span>Thin neons far away no longer flicker in reflections.</span></li>
+        <li><b class="better">Better</b><span>Smoother bounced light, same fps.</span></li>
+        <li><b class="fixed">Fixed</b><span>Flat blue water with more than 16 chunks of render distance.</span></li>
+        <li><b class="fixed">Fixed</b><span>Thin neons turning into dots and jagged block edges with FSR when you stand still.</span></li>
+        <li><b class="fixed">Fixed</b><span>Grain around small lamps that blink.</span></li>
+        <li><b class="fixed">Fixed</b><span>White stripes on active GregTech coils.</span></li>
+        <li><b class="fixed">Fixed</b><span>Chisel froglights and some other lamps too weak with a PBR pack.</span></li>
+        <li><b class="fixed">Fixed</b><span>Black pieces behind glass.</span></li>
+        <li><b class="fixed">Fixed</b><span>Clouds changing height with the land around you.</span></li>
+        <li><b class="fixed">Fixed</b><span>Fake land under the horizon in empty Personal Dimensions.</span></li>
+        <li><b class="fixed">Fixed</b><span>Flat strips on round ArchitectureCraft shapes.</span></li>
+        <li><b class="fixed">Fixed</b><span>LittleTiles water looking like blue glass.</span></li>
+        <li><b class="fixed">Fixed</b><span>Pale haze in rooms with a hole in the roof.</span></li>
+        <li><b class="fixed">Fixed</b><span>White and cyan patches on neons cut in LittleTiles.</span></li>
+        <li><b class="fixed">Fixed</b><span>Nether portals, force fields and warded glass not glowing or tinting sunlight.</span></li>
+        <li><b class="fixed">Fixed</b><span>Light leaks on block edges with the sun behind.</span></li>
+        <li><b class="fixed">Fixed</b><span>LittleTiles not lighting rooms properly, mostly thin ones on the ceiling.</span></li>
+        <li><b class="fixed">Fixed</b><span>Chests and items on drawers going dark depending on where you stand.</span></li>
+        <li><b class="fixed">Fixed</b><span>Closed rooms lit by neons were way too dark.</span></li>
+        <li><b class="fixed">Fixed</b><span>Vanilla moon and stars showing through the Forge of the Gods beam.</span></li>
+        <li><b class="fixed">Fixed</b><span>Balls of light on plain walls around neons and lamps, mostly on Ztones walls with Lapis Caelestis.</span></li>
+        <li><b class="care">Heads up</b><span>Heavier than beta 7. My neon hall (laptop RTX 3060, 1080p): ~100 fps on beta 7, now 54 on High, 64 Medium, 84 Low, 132 Min.</span></li>
+        <li><b class="care">Heads up</b><span>Settings are reset to default (the old ones were for Vanilla+).</span></li>
+        <li><b class="care">Heads up</b><span>If ChromaRT turns off when you look in some directions, turn on Vertex Pulling (Video Settings &gt; Advanced).</span></li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer>
+<div class="wrap">
+  <img src="assets/img/logo.webp" width="48" height="48" alt="">
+  <p>ChromaRT by OBS07. All rights reserved.<br>
+  Built on <a href="https://github.com/GTNewHorizons/Angelica">Angelica</a>, thanks to everyone who works on it. Not an official GT: New Horizons or Minecraft project.</p>
+</div>
+</footer>
+
+<script type="module" src="js/changelog.js"></script>
+</body>
+</html>

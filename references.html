@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References - ChromaRT</title>
+<meta name="description" content="The studies and research behind the realism of ChromaRT.">
+<meta name="theme-color" content="#050607">
+<meta property="og:title" content="ChromaRT references">
+<meta property="og:description" content="Real-time ray tracing mod for GT: New Horizons.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chroma-rt.github.io/references.html">
+<meta property="og:image" content="https://chroma-rt.github.io/assets/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/font/Pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="log">
+
+<header class="bar past" id="bar">
+  <div class="wrap">
+    <a class="name" href="./"><img src="assets/img/favicon.png" width="28" height="28" alt="">ChromaRT</a>
+    <nav id="links" aria-label="Main">
+      <a href="./#gallery">Gallery</a>
+      <a href="./#features">Features</a>
+      <a href="./#next">What's Next</a>
+      <a href="./#install">Install</a>
+      <a href="./#runs">Graphics cards</a>
+      <a href="references.html" aria-current="page">References</a>
+      <a href="./#discord">Discord</a>
+      <a href="changelog.html">Changelog</a>
+    </nav>
+    <a class="button solid" href="./#install">Soon</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="log-top">
+    <canvas id="ring" aria-hidden="true"></canvas>
+    <div class="wrap" id="words">
+      <h1>References</h1>
+      <p class="lead">The realism is based on published studies and research.<br>I follow their maths, not their code.<br>None of the authors reviewed or endorsed ChromaRT.</p>
+    </div>
+  </section>
+  <div class="wrap versions refs">
+    <article class="version">
+      <header><h2>Denoiser of the light and the shade</h2><p>10 references</p></header>
+      <ul>
+        <li><p>Schied et al., <a href="https://doi.org/10.1145/3105762.3105770">Spatiotemporal Variance-Guided Filtering</a>, HPG 2017</p><p>The base: gather over the frames, measure the noise, blur by it</p></li>
+        <li><p>Schied, Peters, Dachsbacher, <a href="https://doi.org/10.1145/3233301">Gradient Estimation for Real-Time Adaptive Temporal Filtering</a>, HPG 2018</p><p>Forgetting the past where the light changes</p></li>
+        <li><p>Dammertz et al., <a href="https://doi.org/10.2312/EGGH/HPG10/067-075">Edge-Avoiding À-Trous Wavelet Transform for fast Global Illumination Filtering</a>, HPG 2010</p><p>The blur in wider and wider steps</p></li>
+        <li><p>Yang et al., <a href="https://doi.org/10.1145/1618452.1618481">Amortized Supersampling</a>, SIGGRAPH Asia 2009</p><p>How many rays a mean is worth, when it lags behind</p></li>
+        <li><p>Barré-Brisebois et al., <a href="https://doi.org/10.1007/978-1-4842-4427-2_25">Hybrid Rendering for Real-Time Ray Tracing</a>, Ray Tracing Gems ch. 25, 2019</p><p>Limits against lone bright rays</p></li>
+        <li><p>Willberger et al., <a href="https://doi.org/10.1007/978-1-4842-4427-2_26">Deferred Hybrid Path Tracing</a>, Ray Tracing Gems ch. 26, 2019</p><p>Sharing the past of a surface that grows on screen</p></li>
+        <li><p>Mehta, Wang, Ramamoorthi, <a href="https://doi.org/10.1145/2366145.2366182">Axis-Aligned Filtering for Interactive Sampled Soft Shadows</a>, SIGGRAPH Asia 2012</p><p>Penumbras from what casts them</p></li>
+        <li><p>Sjöholm, Jukarainen, Aalto, <a href="https://doi.org/10.1007/978-1-4842-7185-8_46">Ray Tracing in Control</a>, Ray Tracing Gems II ch. 46, 2021</p><p>Width of a penumbra</p></li>
+        <li><p>Zhdan, <a href="https://developer.download.nvidia.com/video/gputechconf/gtc/2020/presentations/s22699-fast-denoising-with-self-stabilizing-recurrent-blurs.pdf">Fast Denoising with Self-Stabilizing Recurrent Blurs</a>, GTC 2020, and <a href="https://doi.org/10.1007/978-1-4842-7185-8_49">ReBLUR</a>, Ray Tracing Gems II ch. 49, 2021</p><p>Finding a surface again by its plane, how many frames to keep</p></li>
+        <li><p>Croci et al., <a href="https://doi.org/10.1098/rsos.211631">Stochastic rounding: implementation, error analysis and applications</a>, Royal Society Open Science 2022</p><p>Small values that half floats would lose</p></li>
+      </ul>
+    </article>
+    <article class="version">
+      <header><h2>Reflections</h2><p>8 references</p></header>
+      <ul>
+        <li><p>Stachowiak, <a href="https://advances.realtimerendering.com/s2015/Stochastic%20Screen-Space%20Reflections.pptx">Stochastic Screen-Space Reflections</a>, SIGGRAPH 2015</p><p>Rays lent by neighbours, reflections followed behind their mirror</p></li>
+        <li><p>Stachowiak, <a href="https://media.contentapi.ea.com/content/dam/ea/seed/presentations/dd18-seed-raytracing-in-hybrid-real-time-rendering.pdf">Stochastic all the things</a>, Digital Dragons 2018</p><p>Choosing between two pasts</p></li>
+        <li><p>Lagarde, de Rousiers, <a href="https://seblagarde.files.wordpress.com/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf">Moving Frostbite to Physically Based Rendering</a>, SIGGRAPH 2014</p><p>Which way a rough reflection leans, in the denoiser and in the motion given to FSR</p></li>
+        <li><p>Tokuyoshi, <a href="https://doi.org/10.1111/cgf.12525">Specular Lobe-Aware Filtering and Upsampling for Interactive Indirect Illumination</a>, CGF 2015</p><p>Comparing the lobes of two pixels</p></li>
+        <li><p>Tokuyoshi, Kaplanyan, <a href="https://doi.org/10.1145/3306131.3317026">Improved Geometric Specular Antialiasing</a>, I3D 2019</p><p>Relief finer than a pixel</p></li>
+        <li><p>Wang et al., <a href="https://doi.org/10.1145/1618452.1618479">All-Frequency Rendering of Dynamic, Spatially-Varying Reflectance</a>, SIGGRAPH Asia 2009</p><p>Lobes as spherical Gaussians, narrower across the view</p></li>
+        <li><p>Heitz, <a href="https://jcgt.org/published/0003/02/03/">Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs</a>, JCGT 2014</p><p>Visible normals</p></li>
+        <li><p>Dupuy, Benyoub, <a href="https://doi.org/10.1111/cgf.14867">Sampling Visible GGX Normals with Spherical Caps</a>, CGF 2023</p><p>Where a rough mirror sends its rays</p></li>
+      </ul>
+    </article>
+    <article class="version">
+      <header><h2>Antialiasing and FSR</h2><p>5 references</p></header>
+      <ul>
+        <li><p>AMD, <a href="https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-upscaler/">FidelityFX Super Resolution 3.1.4</a></p><p>What it wants to be given: depth, motion, exposure, jitter</p></li>
+        <li><p>Karis, <a href="https://advances.realtimerendering.com/s2014/epic/TemporalAA.pptx">High-Quality Temporal Supersampling</a>, SIGGRAPH 2014</p><p>Jitter, the past held near what is around it</p></li>
+        <li><p>Salvi, <a href="https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf">An Excursion in Temporal Supersampling</a>, GDC 2016</p><p>How wide that hold is</p></li>
+        <li><p>Jimenez, <a href="https://advances.realtimerendering.com/s2016/">Filmic SMAA</a>, SIGGRAPH 2016</p><p>A sharp read of the past, without its corners</p></li>
+        <li><p>Catmull, Rom, <a href="https://doi.org/10.1016/B978-0-12-079050-0.50020-5">A Class of Local Interpolating Splines</a>, 1974</p><p>The same read</p></li>
+      </ul>
+    </article>
+    <article class="version">
+      <header><h2>Materials and sky</h2><p>27 references</p></header>
+      <ul>
+        <li><p>Walter et al., <a href="https://doi.org/10.2312/EGWR/EGSR07/195-206">Microfacet Models for Refraction through Rough Surfaces</a>, EGSR 2007</p><p>GGX</p></li>
+        <li><p>Hammon, <a href="https://gdcvault.com/play/1024478/PBR-Diffuse-Lighting-for-GGX">PBR Diffuse Lighting for GGX+Smith Microsurfaces</a>, GDC 2017</p><p>Its shadowing</p></li>
+        <li><p>Burley, <a href="https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf">Physically Based Shading at Disney</a>, SIGGRAPH 2012</p><p>Matt surfaces</p></li>
+        <li><p>Schlick, <a href="https://doi.org/10.1111/1467-8659.1330233">An Inexpensive BRDF Model for Physically-based Rendering</a>, CGF 1994</p><p>Fresnel</p></li>
+        <li><p>Meyer et al., <a href="https://doi.org/10.1111/j.1467-8659.2010.01737.x">On Floating-Point Normal Vectors</a>, CGF 2010</p><p>Normals in two numbers</p></li>
+        <li><p>Duff et al., <a href="https://jcgt.org/published/0006/01/01/">Building an Orthonormal Basis, Revisited</a>, JCGT 2017</p><p>Axes around a normal</p></li>
+        <li><p>Henyey, Greenstein, <a href="https://doi.org/10.1086/144246">Diffuse radiation in the Galaxy</a>, Astrophysical Journal 1941</p><p>Which way clouds send light</p></li>
+        <li><p>Wrenninge, Kulla, Lundqvist, <a href="https://doi.org/10.1145/2504459.2504518">Oz: The Great and Volumetric</a>, SIGGRAPH 2013</p><p>Light that bounces several times in a cloud</p></li>
+        <li><p>Naka, Rushton, <a href="https://doi.org/10.1113/jphysiol.1966.sp008001">S-potentials from colour units in the retina of fish</a>, Journal of Physiology 1966</p><p>A tone curve that answers as the eye does</p></li>
+        <li><p>Fedorovskaya, de Ridder, Blommaert, <a href="https://research.tue.nl/p/file/document/1539825/621989.pdf">Chroma variations and perceived quality of color images of natural scenes</a>, Color Research &amp; Application 1997</p><p>How much colour to add before a picture stops looking natural</p></li>
+        <li><p>Kim, Weyrich, Kautz, <a href="https://doi.org/10.1145/1531326.1531333">Modeling human color perception under extended luminance levels</a>, SIGGRAPH 2009</p><p>Colours look stronger the more light there is on them</p></li>
+        <li><p>Johnsen, Dubois, Grau Sørensen, <a href="https://vbn.aau.dk/ws/files/14465282/SBi_2006-08.pdf">Assessment of daylight quality in simple rooms</a>, SBi 2006:08</p><p>How little daylight a window gives, to check ours</p></li>
+        <li><p>Schneider, <a href="https://advances.realtimerendering.com/s2023/index.html">Nubis³</a>, SIGGRAPH 2023</p><p>The hollows of the clouds, darker the deeper</p></li>
+        <li><p>Craeye et al., <a href="https://doi.org/10.1109/48.775294">Ring-waves generated by water drops impacting on water surfaces at rest</a>, IEEE Journal of Oceanic Engineering 1999</p><p>The rings of the rain</p></li>
+        <li><p>Bliven et al., <a href="https://doi.org/10.1080/01431169308954039">An analysis of scatterometer returns from a water surface agitated by artificial rain</a>, International Journal of Remote Sensing 1993</p><p>How rough the rain makes the water</p></li>
+        <li><p>Bruneton, Neyret, Holzschuch, <a href="https://doi.org/10.1111/j.1467-8659.2009.01618.x">Real-time Realistic Ocean Lighting using Seamless Transitions from Geometry to BRDF</a>, CGF 2010</p><p>How much rough water mirrors</p></li>
+        <li><p>Luque et al., <a href="https://doi.org/10.5194/gmd-13-5549-2020">Modeling lightning observations from space-based platforms</a>, Geoscientific Model Development 2020</p><p>The glow of a bolt inside a cloud</p></li>
+        <li><p>CIGRE, Lightning Parameters for Engineering Applications, Technical Brochure 549, 2013</p><p>How many strokes, how far apart</p></li>
+        <li><p>Kokhanovsky et al., <a href="https://doi.org/10.5194/tc-12-2371-2018">On the reflectance spectroscopy of snow</a>, The Cryosphere 2018</p><p>How white snow is</p></li>
+        <li><p>Kokhanovsky et al., <a href="https://doi.org/10.3390/rs11192280">Retrieval of Snow Properties from the Sentinel-3 Ocean and Land Colour Instrument</a>, Remote Sensing 2019</p><p>Snow shines towards a low sun</p></li>
+        <li><p>Wang, Bowles, <a href="https://doi.org/10.2312/sre.20161209">A Robust and Flexible Real-Time Sparkle Effect</a>, EGSR 2016</p><p>Its sparkles, the same size at any distance</p></li>
+        <li><p>Nguyen, Thomas, Farup, <a href="https://doi.org/10.2352/j.imagingsci.technol.2022.66.5.050404">Statistical Analysis of Sparkle in Snow Images</a>, Journal of Imaging Science and Technology 2022</p><p>Many faint ones, few strong</p></li>
+        <li><p>Markfort et al., <a href="https://ams.confex.com/ams/20BLT18AirSea/webprogram/Manuscript/Paper209465/Wakes_extended_abstract_070912_CMarkfort.pdf">Wind sheltering of small lakes by complex terrain</a>, AMS 2012</p><p>Ponds are calm</p></li>
+        <li><p>Algis et al., <a href="https://arxiv.org/abs/2503.03326">Arc Blanc: a real time ocean simulation framework</a>, 2025</p><p>Longer waves the more water there is before the wind (JONSWAP)</p></li>
+        <li><p>Yang, Ouyang, <a href="https://doi.org/10.1007/978-1-4842-7185-8_30">Real-Time Ray Traced Caustics</a>, Ray Tracing Gems II 2021</p><p>How much the waves gather the sun on the bottom</p></li>
+        <li><p>Kang et al., Design of Advanced Color Temperature Control System for HDTV Applications, Journal of the Korean Physical Society 41, 2002</p><p>Colour of a light from its temperature</p></li>
+        <li><p>Wellons, <a href="https://nullprogram.com/blog/2018/07/31/">Prospecting for Hash Functions</a>, 2018</p><p>Random numbers, his function as it is (public domain)</p></li>
+      </ul>
+    </article>
+  </div>
+  <p class="wrap notice">Code from other projects is credited in NOTICE.md.</p>
+</main>
+
+<footer>
+<div class="wrap">
+  <img src="assets/img/logo.webp" width="48" height="48" alt="">
+  <p>ChromaRT by OBS07. All rights reserved.<br>
+  Built on <a href="https://github.com/GTNewHorizons/Angelica">Angelica</a>, thanks to everyone who works on it. Not an official GT: New Horizons or Minecraft project.</p>
+</div>
+</footer>
+
+<script type="module" src="js/top.js"></script>
+</body>
+</html>
